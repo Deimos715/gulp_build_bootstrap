@@ -16,53 +16,53 @@
 /*
 * Connecting SCSS sources Bootstrap 5
 */
-// @use "../../node_modules/bootstrap/scss/bootstrap.scss" as *;
+// @use "bootstrap/scss/bootstrap.scss" as *;
 
 /*
 * Импортируем функции, переменные, сетку grid Bootstrap, Reboot, Accardion, Alert. Нужно расскоментировать.
 */
 // Функции Sass, используемые в переменных и картах Bootstrap
-@import "../../node_modules/bootstrap/scss/functions";
+@import "bootstrap/scss/functions";
 
 // Мои переменные
 @import "style/variables";
 
 // Все переменные Bootstrap ($primary, $font-family-base, $grid-breakpoints и т.д.)
-@import "../../node_modules/bootstrap/scss/variables";
+@import "bootstrap/scss/variables";
 
 // Карты значений, такие как цветовые палитры, breakpoint-карты и др.
-@import "../../node_modules/bootstrap/scss/maps";
+@import "bootstrap/scss/maps";
 
 // Миксины: breakpoints, clearfix, visually-hidden и т.п.
-@import "../../node_modules/bootstrap/scss/mixins";
+@import "bootstrap/scss/mixins";
 
 // Root-level переменные CSS (`:root { --bs-primary: #... }`) и базовая настройка
-@import "../../node_modules/bootstrap/scss/root";
+@import "bootstrap/scss/root";
 
 // Reset и нормализация браузерных стилей (box-sizing, margin, base font, и т.д.)
 // Это Bootstrap-альтернатива normalize.css и reset.css, их подключать не нужно
-@import "../../node_modules/bootstrap/scss/reboot";
+@import "bootstrap/scss/reboot";
 
 // (Опционально) Стили для CSS-переходов (.fade, .collapse и др.)
-// @import "../../node_modules/bootstrap/scss/transitions";
+// @import "bootstrap/scss/transitions";
 
 // Grid cетка: .row, .col-*, .g-*, .offset-*, .order-* и т.п.
-@import "../../node_modules/bootstrap/scss/grid";
+@import "bootstrap/scss/grid";
 
 // Containers - стили для .container и .container-fluid: max-width, padding, центрирование
-@import "../../node_modules/bootstrap/scss/containers";
+@import "bootstrap/scss/containers";
 
 // Accordion: аккордеон Bootstrap (.accordion, .accordion-item, .accordion-body и т.д.)
-// @import "../../node_modules/bootstrap/scss/accordion";
+// @import "bootstrap/scss/accordion";
 
 // Alert: компоненты предупреждений (.alert, .alert-success, .alert-dismissible и т.д.)
-// @import "../../node_modules/bootstrap/scss/alert";
+// @import "bootstrap/scss/alert";
 
 // Close: иконка [×] и стили для закрывающих элементов (.btn-close)
-// @import "../../node_modules/bootstrap/scss/close";
+// @import "bootstrap/scss/close";
 
 // Buttons: базовые стили для .btn, .btn-primary, .btn-outline и т.д.
-// @import "../../node_modules/bootstrap/scss/buttons";
+// @import "bootstrap/scss/buttons";
 
 /*
 * Connecting CSS sources Bootstrap 5

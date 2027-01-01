@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { src, dest, watch, parallel, series } from "gulp";
 import sass from "gulp-sass";
 import * as sassCompiler from "sass";
@@ -23,6 +24,12 @@ import revReplace from "gulp-rev-replace";
 import replace from "gulp-replace";
 
 const scss = sass(sassCompiler);
+const scssOptions = {
+  url: new URL("./app/scss/main.scss", import.meta.url),
+  loadPaths: [fileURLToPath(new URL("./node_modules/", import.meta.url))],
+  quietDeps: true,
+  silenceDeprecations: ["legacy-js-api", "color-functions", "global-builtin", "import"],
+};
 
 // Обработка страниц
 function pages() {
@@ -279,16 +286,7 @@ function updateReferencesJs() {
 function styles() {
   return src("app/scss/main.scss")
     .pipe(
-      scss({
-        implementation: sassCompiler,
-        silenceDeprecations: [
-          "legacy-js-api",
-          "mixed-decls",
-          "color-functions",
-          "global-builtin",
-          "import",
-        ], // Игнорирование предупреждений
-      }).on('error', function (err) {
+      scss(scssOptions).on('error', function (err) {
         console.error('SCSS compile error:\n', err.message);
         this.emit('end'); // отслеживание ошибок
       })
@@ -304,18 +302,7 @@ function styles() {
 // Prod
 function stylesBuild() {
   return src("app/scss/main.scss")
-    .pipe(
-      scss({
-        implementation: sassCompiler,
-        silenceDeprecations: [
-          "legacy-js-api",
-          "mixed-decls",
-          "color-functions",
-          "global-builtin",
-          "import",
-        ], // Игнорирование предупреждений
-      })
-    )
+    .pipe(scss(scssOptions))
     .pipe(autoprefixer({ overrideBrowserslist: ["last 10 version"] }))
     .pipe(concat("style.min.css"))
     .pipe(cleanCSS())
